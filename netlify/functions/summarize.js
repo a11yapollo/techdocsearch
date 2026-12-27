@@ -3,13 +3,13 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
-  // Matches GEMINI_API_KEY (or API_KEY if you named it that in Netlify)
-  const apiKey = (process.env.GEMINI_API_KEY || process.env.API_KEY || '').trim();
+  // Matches GEMINI_API_KEY (or APIKey if you named it that in Netlify)
+  const apiKey = (process.env.GEMINI_API_KEY || process.env.APIKey || '').trim();
   if (!apiKey) {
     return {
       statusCode: 500,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ error: 'Missing GEMINI_API_KEY (or API_KEY) on server' }),
+      body: JSON.stringify({ error: 'Missing GEMINI_API_KEY (or APIKey) on server' }),
     };
   }
 
