@@ -3,11 +3,11 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.API_KEY;
   if (!apiKey) {
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: 'Missing GEMINI_API_KEY on server' }),
+      body: JSON.stringify({ error: 'Missing API_KEY on server' }),
     };
   }
 
